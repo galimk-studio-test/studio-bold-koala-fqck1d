@@ -3,10 +3,24 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Studio app</title>
+        <meta name="theme-color" content="#f2f2f2" />
+        <title>MSFT Stock Quote</title>
     </head>
     <body>
-        <div id="app"></div>
+        <div id="app">
+            <header>
+                <h1>MSFT Quote</h1>
+                <button id="refresh" type="button">Refresh</button>
+            </header>
+            <main aria-live="polite">
+                <output id="quote" aria-label="MSFT stock quote"></output>
+                <div id="state-loading" class="state-panel" role="status" aria-label="Loading quote"><span class="skeleton"></span></div>
+                <div id="state-empty" class="state-panel" role="status">Press Refresh to load the latest quote.</div>
+                <div id="state-error" class="state-panel" role="alert">Unable to load the quote right now. Please try again.</div>
+                <div id="state-stale" class="state-panel" role="status">Quote may be out of date. Refresh to check again.</div>
+                <div id="state-data" class="state-panel" role="status">Quote updated.</div>
+            </main>
+        </div>
         <script type="module" src="/src/main.js"></script>
     </body>
 </html>
